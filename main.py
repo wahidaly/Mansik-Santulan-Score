@@ -74,3 +74,6 @@ def predict(data: StudentsData):
 
     prediction = model.predict(input_row)[0]
     return PredictionResponse(predicted_mental_health_score=round(float(prediction),2))
+
+import sklearn
+print(sklearn.__version__)
