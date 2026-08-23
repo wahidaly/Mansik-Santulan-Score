@@ -294,11 +294,43 @@
     el.addEventListener("change", () => clearFieldError(el));
   });
 
-  resetBtn.addEventListener("click", () => {
-    showState("idle");
-  });
+  // ---------------------------------------------------------
+// Full form reset (used by "Run another read")
+// ---------------------------------------------------------
+function resetForm() {
+  form.reset();
 
-  errorRetryBtn.addEventListener("click", () => {
-    showState("idle");
-  });
+  // clear segmented stress control
+  segGroup.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+  stressHiddenInput.value = "";
+
+  clearAllErrors();
+
+  // reset gauge fill instantly (no animation back to 0)
+  gaugeFill.style.transition = "none";
+  gaugeFill.style.strokeDashoffset = String(GAUGE_ARC_LENGTH);
+
+  showState("idle");
+
+  // put focus back at the top of the form
+  document.getElementById("age")?.focus();
+}
+
+resetBtn.addEventListener("click", resetForm);
+
+// ---------------------------------------------------------
+// Error retry: resubmit with whatever is currently in the form
+// ---------------------------------------------------------
+// ---------------------------------------------------------
+// Error retry: resubmit with whatever is currently in the form
+// ---------------------------------------------------------
+errorRetryBtn.addEventListener("click", () => {
+  showState("loading");
+  setSubmitting(true);
+  if (form.requestSubmit) {
+    form.requestSubmit();
+  } else {
+    form.dispatchEvent(new Event("submit", { cancelable: true }));
+  }
+});
 })();
